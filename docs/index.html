@@ -8,6 +8,31 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Gowun+Batang:wght@400;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
+    --bg:         #ffffff;
+    --bg2:        #f5f5f7;
+    --bg3:        #eeeef0;
+    --surface:    #e8e8ec;
+    --border:     #d4d4d8;
+    --border2:    #a1a1aa;
+    --swift:      #e04430;
+    --swift2:     #c7392a;
+    --blue:       #2563eb;
+    --blue2:      #1d4ed8;
+    --purple:     #7c3aed;
+    --green:      #059669;
+    --yellow:     #d97706;
+    --text:       #18181b;
+    --text2:      #52525b;
+    --text3:      #a1a1aa;
+    --nav-bg:     rgba(255,255,255,0.85);
+    --code-bg:    #f8f8fa;
+    --tag-opacity: 0.08;
+    --mono:       'JetBrains Mono', monospace;
+    --serif:      'Gowun Batang', serif;
+    --sans:       'Space Grotesk', sans-serif;
+  }
+
+  [data-theme="dark"] {
     --bg:         #0a0a0f;
     --bg2:        #0f0f18;
     --bg3:        #14141f;
@@ -24,9 +49,9 @@
     --text:       #e8e8f0;
     --text2:      #9898b8;
     --text3:      #5a5a7a;
-    --mono:       'JetBrains Mono', monospace;
-    --serif:      'Gowun Batang', serif;
-    --sans:       'Space Grotesk', sans-serif;
+    --nav-bg:     rgba(10,10,15,0.85);
+    --code-bg:    #0a0a0f;
+    --tag-opacity: 0.12;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,13 +64,14 @@
     font-family: var(--sans);
     line-height: 1.6;
     overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
   }
 
   /* ── NOISE OVERLAY ── */
   body::before {
     content: '';
     position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
     pointer-events: none; z-index: 0;
   }
 
@@ -56,7 +82,7 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 2rem;
     height: 56px;
-    background: rgba(10,10,15,0.85);
+    background: var(--nav-bg);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
   }
@@ -108,13 +134,19 @@
   }
   .orb-1 {
     width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(240,81,56,0.15), transparent 70%);
+    background: radial-gradient(circle, rgba(240,81,56,0.08), transparent 70%);
     top: -100px; right: -100px;
   }
   .orb-2 {
     width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(74,158,255,0.12), transparent 70%);
+    background: radial-gradient(circle, rgba(74,158,255,0.06), transparent 70%);
     bottom: 50px; left: 200px;
+  }
+  [data-theme="dark"] .orb-1 {
+    background: radial-gradient(circle, rgba(240,81,56,0.15), transparent 70%);
+  }
+  [data-theme="dark"] .orb-2 {
+    background: radial-gradient(circle, rgba(74,158,255,0.12), transparent 70%);
   }
 
   .hero-content { position: relative; z-index: 1; max-width: 900px; }
@@ -123,7 +155,7 @@
     display: inline-flex; align-items: center; gap: 0.5rem;
     font-family: var(--mono); font-size: 0.72rem;
     color: var(--swift); letter-spacing: 0.12em;
-    border: 1px solid rgba(240,81,56,0.35);
+    border: 1px solid rgba(240,81,56,0.3);
     padding: 0.3rem 0.8rem; border-radius: 2px;
     margin-bottom: 2rem;
     animation: fadeInUp 0.6s ease both;
@@ -263,11 +295,11 @@
     padding: 0.2rem 0.5rem; border-radius: 2px;
     letter-spacing: 0.05em;
   }
-  .tag-gcd { background: rgba(240,81,56,0.12); color: var(--swift); border: 1px solid rgba(240,81,56,0.25); }
-  .tag-async { background: rgba(74,158,255,0.12); color: var(--blue); border: 1px solid rgba(74,158,255,0.25); }
-  .tag-actor { background: rgba(168,85,247,0.12); color: var(--purple); border: 1px solid rgba(168,85,247,0.25); }
-  .tag-combine { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
-  .tag-os { background: rgba(251,191,36,0.12); color: var(--yellow); border: 1px solid rgba(251,191,36,0.25); }
+  .tag-gcd { background: rgba(240,81,56,var(--tag-opacity)); color: var(--swift); border: 1px solid rgba(240,81,56,0.2); }
+  .tag-async { background: rgba(74,158,255,var(--tag-opacity)); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
+  .tag-actor { background: rgba(168,85,247,var(--tag-opacity)); color: var(--purple); border: 1px solid rgba(168,85,247,0.2); }
+  .tag-combine { background: rgba(52,211,153,var(--tag-opacity)); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .tag-os { background: rgba(251,191,36,var(--tag-opacity)); color: var(--yellow); border: 1px solid rgba(251,191,36,0.2); }
 
   .unit-title {
     font-size: 1.05rem; font-weight: 700;
@@ -297,7 +329,7 @@
   .concept-key {
     font-family: var(--mono); font-size: 0.72rem;
     color: var(--text);
-    background: rgba(255,255,255,0.04);
+    background: rgba(0,0,0,0.05);
     padding: 0.05rem 0.3rem; border-radius: 2px;
     white-space: nowrap;
   }
@@ -330,7 +362,8 @@
 
   .concept-panels { padding: 3rem 4rem; }
   .concept-panel { display: none; }
-  .concept-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .concept-panel.active { display: flex; flex-direction: column; gap: 1.5rem; }
+  .concept-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
 
   .concept-theory h3 {
     font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;
@@ -350,8 +383,10 @@
     content: '▸'; color: var(--swift); font-size: 0.65rem; margin-top: 0.15rem;
   }
 
+  [data-theme="dark"] .concept-key { background: rgba(255,255,255,0.04); }
+
   .code-block {
-    background: var(--bg);
+    background: var(--code-bg);
     border: 1px solid var(--border);
     border-left: 3px solid var(--swift);
     border-radius: 4px;
@@ -364,14 +399,22 @@
     line-height: 1.7;
     color: var(--text2);
   }
-  .code-block .kw { color: #f97583; }   /* keyword */
-  .code-block .fn { color: #79b8ff; }   /* function */
-  .code-block .str { color: #9ecbff; }  /* string */
-  .code-block .num { color: #fddb98; }  /* number */
+  .code-block .kw { color: #d73a49; }   /* keyword */
+  .code-block .fn { color: #005cc5; }   /* function */
+  .code-block .str { color: #032f62; }  /* string */
+  .code-block .num { color: #e36209; }  /* number */
   .code-block .cmt { color: #6a737d; font-style: italic; }  /* comment */
-  .code-block .type { color: #b392f0; } /* type */
-  .code-block .ok { color: #34d399; }   /* ok/success */
-  .code-block .err { color: #f97583; }  /* error */
+  .code-block .type { color: #6f42c1; } /* type */
+  .code-block .ok { color: #22863a; }   /* ok/success */
+  .code-block .err { color: #d73a49; }  /* error */
+
+  [data-theme="dark"] .code-block .kw { color: #f97583; }
+  [data-theme="dark"] .code-block .fn { color: #79b8ff; }
+  [data-theme="dark"] .code-block .str { color: #9ecbff; }
+  [data-theme="dark"] .code-block .num { color: #fddb98; }
+  [data-theme="dark"] .code-block .type { color: #b392f0; }
+  [data-theme="dark"] .code-block .ok { color: #34d399; }
+  [data-theme="dark"] .code-block .err { color: #f97583; }
 
   .code-label {
     font-family: var(--mono); font-size: 0.65rem;
@@ -408,8 +451,8 @@
     padding: 0.15rem 0.4rem; border-radius: 2px;
     margin-right: 0.3rem;
   }
-  .badge-swift { background: rgba(240,81,56,0.15); color: var(--swift); }
-  .badge-gcd { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .badge-swift { background: rgba(240,81,56,var(--tag-opacity)); color: var(--swift); }
+  .badge-gcd { background: rgba(251,191,36,var(--tag-opacity)); color: var(--yellow); }
 
   /* ── CHECKLIST ── */
   .checklist-section {
@@ -468,7 +511,7 @@
   .qa-q::before {
     content: 'Q';
     font-family: var(--mono); font-size: 0.7rem;
-    color: var(--swift); background: rgba(240,81,56,0.12);
+    color: var(--swift); background: rgba(240,81,56,var(--tag-opacity));
     padding: 0.2rem 0.4rem; border-radius: 2px; flex-shrink: 0;
     margin-top: 0.05rem;
   }
@@ -499,6 +542,20 @@
   }
   .footer-links a:hover { color: var(--text2); }
 
+  /* ── DARK MODE OVERRIDES ── */
+
+  /* ── THEME TOGGLE ── */
+  .nav-mobile-toggle { display: none; }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border);
+    color: var(--text2); cursor: pointer;
+    width: 34px; height: 34px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all 0.2s;
+    margin-left: 0.5rem;
+  }
+  .theme-toggle:hover { border-color: var(--text3); color: var(--text); }
+
   /* ── ANIMATIONS ── */
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -514,12 +571,188 @@
     .hero, .section, .compare-section,
     .checklist-section, .interview-section { padding-left: 1.5rem; padding-right: 1.5rem; }
     .hero-title { font-size: 1.8rem; }
-    .concept-panel.active { grid-template-columns: 1fr; }
+    .concept-content { grid-template-columns: 1fr; }
     .concept-tabs { padding: 0 1.5rem; }
     .concept-panels { padding: 2rem 1.5rem; }
     footer { padding: 2rem 1.5rem; flex-direction: column; }
     nav { padding: 0 1.5rem; }
     .nav-links { display: none; }
+    .nav-mobile-toggle { display: flex; }
+  }
+
+  /* ── VISUALIZATION ── */
+  .viz-container {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .viz-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 320px;
+  }
+  .viz-canvas-wrap canvas,
+  .viz-canvas-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .viz-dom-wrap {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+  }
+  .viz-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg2);
+    flex-wrap: wrap;
+  }
+  .viz-btn {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .viz-btn:hover { border-color: var(--text3); color: var(--text); }
+  .viz-btn.active { background: var(--swift); color: #fff; border-color: var(--swift); }
+  .viz-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text2);
+    cursor: pointer;
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--bg);
+    transition: all 0.15s;
+  }
+  .viz-toggle.active {
+    background: var(--purple);
+    color: #fff;
+    border-color: var(--purple);
+  }
+  .viz-speed {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text3);
+    margin-left: auto;
+  }
+  .viz-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text3);
+    padding: 0.5rem 1rem 0;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Viz 1: Actor DOM animation */
+  .actor-viz { display: flex; align-items: center; height: 100%; padding: 1rem; gap: 0.5rem; }
+  .actor-mailbox {
+    display: flex; flex-direction: column; gap: 4px; align-items: center;
+    min-width: 100px; padding: 0.5rem;
+    border: 2px dashed var(--border2); border-radius: 6px;
+    min-height: 200px; justify-content: flex-end;
+  }
+  .actor-mailbox-label {
+    font-family: var(--mono); font-size: 0.6rem; color: var(--text3);
+    letter-spacing: 0.08em; margin-bottom: 0.3rem;
+  }
+  .actor-processor {
+    width: 120px; height: 80px;
+    border: 2px solid var(--purple); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 0.75rem; color: var(--purple);
+    background: rgba(124,58,237,0.05); position: relative;
+  }
+  .actor-done {
+    display: flex; flex-direction: column; gap: 4px; align-items: center;
+    min-width: 80px; padding: 0.5rem;
+  }
+  .request-card {
+    width: 80px; height: 32px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 0.65rem; color: #fff;
+    transition: all 0.4s ease;
+    position: relative;
+  }
+  .request-card.r1 { background: var(--blue); }
+  .request-card.r2 { background: var(--swift); }
+  .request-card.r3 { background: var(--green); }
+  .actor-arrow {
+    font-family: var(--mono); font-size: 1.2rem; color: var(--text3);
+  }
+
+  /* Viz 5: Serial vs Concurrent Queue DOM */
+  .queue-viz {
+    display: flex; gap: 1.5rem; height: 100%; padding: 1rem;
+  }
+  .queue-lane {
+    flex: 1; display: flex; flex-direction: column;
+    border: 1px solid var(--border); border-radius: 6px;
+    overflow: hidden;
+  }
+  .queue-lane-header {
+    font-family: var(--mono); font-size: 0.7rem;
+    padding: 0.5rem; background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    text-align: center; color: var(--text2);
+  }
+  .queue-lane-body {
+    flex: 1; position: relative; padding: 0.5rem;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .queue-thread-row {
+    height: 28px; position: relative;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .queue-thread-label {
+    font-family: var(--mono); font-size: 0.55rem;
+    color: var(--text3); width: 50px; flex-shrink: 0;
+  }
+  .queue-task-bar {
+    height: 20px; border-radius: 3px;
+    position: absolute; top: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 0.55rem; color: #fff;
+    transition: width 0.3s ease, left 0.3s ease;
+  }
+  .queue-timer {
+    font-family: var(--mono); font-size: 0.8rem;
+    color: var(--text); text-align: center;
+    padding: 0.3rem; margin-top: auto;
+    border-top: 1px solid var(--border);
+  }
+  .deadlock-warn {
+    font-family: var(--mono); font-size: 0.65rem;
+    color: var(--swift); background: rgba(240,81,56,0.08);
+    border: 1px solid rgba(240,81,56,0.3); border-radius: 3px;
+    padding: 0.3rem 0.6rem; margin-left: 0.5rem;
+    display: none;
+  }
+  .deadlock-warn.show { display: inline-block; }
+
+  @media (max-width: 768px) {
+    .viz-canvas-wrap, .viz-dom-wrap { height: 260px; }
+    .queue-viz { flex-direction: column; }
   }
 </style>
 </head>
@@ -528,6 +761,7 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">개발자리 / concurrency-os</div>
+  <button class="theme-toggle nav-mobile-toggle" onclick="toggleTheme()" aria-label="테마 전환">🌙</button>
   <div class="nav-links">
     <a href="#units">Units</a>
     <a href="#concepts">Concepts</a>
@@ -535,6 +769,7 @@
     <a href="#checklist">체크리스트</a>
     <a href="#interview">면접 Q&A</a>
     <a href="https://github.com/your-username/concurrency-os-playground" target="_blank">GitHub</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="테마 전환">🌙</button>
   </div>
 </nav>
 
@@ -828,12 +1063,25 @@
     <button class="tab-btn" onclick="showTab(2)">async/await 동작</button>
     <button class="tab-btn" onclick="showTab(3)">GCD Barrier</button>
     <button class="tab-btn" onclick="showTab(4)">Combine 파이프라인</button>
+    <button class="tab-btn" onclick="showTab(5)">Serial vs Concurrent</button>
   </div>
 
   <div class="concept-panels">
 
     <!-- Tab 0: Data Race -->
     <div class="concept-panel active">
+      <div class="viz-container" id="viz-0">
+        <div class="viz-label">Data Race Visualization</div>
+        <div class="viz-canvas-wrap"><canvas id="viz-canvas-0"></canvas></div>
+        <div class="viz-controls">
+          <button class="viz-btn" data-action="play" data-viz="0">▶ Play</button>
+          <button class="viz-btn" data-action="step" data-viz="0">⏭ Step</button>
+          <button class="viz-btn" data-action="reset" data-viz="0">↺ Reset</button>
+          <button class="viz-toggle" data-toggle="actor" data-viz="0">Actor로 해결</button>
+          <span class="viz-speed" data-viz="0">1x</span>
+        </div>
+      </div>
+      <div class="concept-content">
       <div class="concept-theory">
         <h3>Data Race란?</h3>
         <p>두 스레드가 동시에 같은 메모리 위치에 접근하고, 그 중 하나 이상이 쓰기 작업일 때 발생하는 미정의 동작(Undefined Behavior)입니다.</p>
@@ -866,10 +1114,23 @@
 <span class="kw">let</span> counter = <span class="type">SafeCounter</span>()
 <span class="kw">await</span> counter.<span class="fn">increment</span>() <span class="cmt">// await 필수</span></pre></div>
       </div>
+      </div>
     </div>
 
     <!-- Tab 1: Actor 격리 -->
     <div class="concept-panel">
+      <div class="viz-container" id="viz-1">
+        <div class="viz-label">Actor Serial Access</div>
+        <div class="viz-dom-wrap" id="viz-dom-1"></div>
+        <div class="viz-controls">
+          <button class="viz-btn" data-action="play" data-viz="1">▶ Play</button>
+          <button class="viz-btn" data-action="step" data-viz="1">⏭ Step</button>
+          <button class="viz-btn" data-action="reset" data-viz="1">↺ Reset</button>
+          <button class="viz-toggle" data-toggle="unsafe" data-viz="1">Unsafe class</button>
+          <span class="viz-speed" data-viz="1">1x</span>
+        </div>
+      </div>
+      <div class="concept-content">
       <div class="concept-theory">
         <h3>Actor 격리(Isolation) 모델</h3>
         <p>Actor는 내부 상태에 대한 모든 접근을 하나의 직렬 실행 흐름으로 제한합니다. 이를 '격리(Isolation)'라고 합니다.</p>
@@ -903,10 +1164,23 @@
 <span class="cmt">// nonisolated: await 불필요</span>
 <span class="kw">let</span> desc = account.description</pre></div>
       </div>
+      </div>
     </div>
 
     <!-- Tab 2: async/await -->
     <div class="concept-panel">
+      <div class="viz-container" id="viz-2">
+        <div class="viz-label">async/await Suspend &amp; Resume</div>
+        <div class="viz-canvas-wrap"><svg id="viz-svg-2"></svg></div>
+        <div class="viz-controls">
+          <button class="viz-btn" data-action="play" data-viz="2">▶ Play</button>
+          <button class="viz-btn" data-action="step" data-viz="2">⏭ Step</button>
+          <button class="viz-btn" data-action="reset" data-viz="2">↺ Reset</button>
+          <button class="viz-toggle" data-toggle="blocking" data-viz="2">Blocking 비교</button>
+          <span class="viz-speed" data-viz="2">1x</span>
+        </div>
+      </div>
+      <div class="concept-content">
       <div class="concept-theory">
         <h3>async/await 동작 원리</h3>
         <p>await는 스레드를 블로킹(blocking)하지 않습니다. 대신 현재 실행 흐름을 '일시 중단(suspend)'하고, 스레드를 해제하여 다른 작업이 실행될 수 있도록 합니다.</p>
@@ -930,10 +1204,23 @@
 <span class="kw">async let</span> c = <span class="fn">fetchC</span>() <span class="cmt">// 즉시 시작</span>
 <span class="kw">let</span> result = <span class="kw">await</span> (a, b, c)</pre></div>
       </div>
+      </div>
     </div>
 
     <!-- Tab 3: GCD Barrier -->
     <div class="concept-panel">
+      <div class="viz-container" id="viz-3">
+        <div class="viz-label">GCD Barrier / Reader-Writer</div>
+        <div class="viz-canvas-wrap"><canvas id="viz-canvas-3"></canvas></div>
+        <div class="viz-controls">
+          <button class="viz-btn" data-action="play" data-viz="3">▶ Play</button>
+          <button class="viz-btn" data-action="addReader" data-viz="3">+ Reader</button>
+          <button class="viz-btn" data-action="addWriter" data-viz="3">+ Writer</button>
+          <button class="viz-btn" data-action="reset" data-viz="3">↺ Reset</button>
+          <span class="viz-speed" data-viz="3">1x</span>
+        </div>
+      </div>
+      <div class="concept-content">
       <div class="concept-theory">
         <h3>Reader-Writer Lock 패턴</h3>
         <p>Concurrent Queue + Barrier를 조합하면 읽기는 동시에, 쓰기는 단독으로 실행하는 Reader-Writer Lock 패턴을 구현할 수 있습니다.</p>
@@ -966,10 +1253,22 @@
     }
 }</pre></div>
       </div>
+      </div>
     </div>
 
     <!-- Tab 4: Combine pipeline -->
     <div class="concept-panel">
+      <div class="viz-container" id="viz-4">
+        <div class="viz-label">Combine Marble Diagram</div>
+        <div class="viz-canvas-wrap"><svg id="viz-svg-4"></svg></div>
+        <div class="viz-controls">
+          <button class="viz-btn" data-action="play" data-viz="4">▶ Play</button>
+          <button class="viz-btn" data-action="emit" data-viz="4">Emit Value</button>
+          <button class="viz-btn" data-action="reset" data-viz="4">↺ Reset</button>
+          <span class="viz-speed" data-viz="4">1x</span>
+        </div>
+      </div>
+      <div class="concept-content">
       <div class="concept-theory">
         <h3>Combine 파이프라인 구조</h3>
         <p>Combine은 Publisher → Operator → Subscriber의 단방향 데이터 파이프라인입니다. 에러 처리와 스케줄러 전환이 파이프라인 중간에 선언적으로 배치됩니다.</p>
@@ -999,6 +1298,57 @@
         }
     )
     .<span class="fn">store</span>(in: &cancellables)</pre></div>
+      </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Serial vs Concurrent Queue -->
+    <div class="concept-panel">
+      <div class="viz-container" id="viz-5">
+        <div class="viz-label">Serial vs Concurrent Queue</div>
+        <div class="viz-dom-wrap" id="viz-dom-5"></div>
+        <div class="viz-controls">
+          <button class="viz-btn" data-action="play" data-viz="5">▶ Play</button>
+          <button class="viz-btn" data-action="reset" data-viz="5">↺ Reset</button>
+          <button class="viz-toggle" data-toggle="sync" data-viz="5">sync 모드</button>
+          <span class="deadlock-warn" id="deadlock-warn">⚠ main.sync = Deadlock!</span>
+          <span class="viz-speed" data-viz="5">1x</span>
+        </div>
+      </div>
+      <div class="concept-content">
+      <div class="concept-theory">
+        <h3>Serial vs Concurrent Queue</h3>
+        <p>Serial Queue는 태스크를 하나씩 순서대로 실행하고, Concurrent Queue는 여러 태스크를 동시에 실행합니다. 같은 태스크 세트를 투입해도 완료 시간이 크게 달라집니다.</p>
+        <ul>
+          <li><strong>Serial Queue</strong>: 순서 보장, 총 시간 = Σ(각 태스크 시간)</li>
+          <li><strong>Concurrent Queue</strong>: 순서 비보장, 총 시간 ≈ max(태스크 시간)</li>
+          <li><strong>sync 제출</strong>: 호출자가 완료까지 대기 (블로킹)</li>
+          <li><strong>async 제출</strong>: 제출 후 즉시 반환 (논블로킹)</li>
+          <li><strong>main.sync 위험</strong>: 메인 스레드에서 메인 큐에 sync → 데드락</li>
+        </ul>
+      </div>
+      <div>
+        <div class="code-label">// Serial vs Concurrent</div>
+        <div class="code-block"><pre><span class="cmt">// Serial Queue: 하나씩 순서대로</span>
+<span class="kw">let</span> serial = <span class="type">DispatchQueue</span>(label: <span class="str">"serial"</span>)
+serial.<span class="fn">async</span> { task1() } <span class="cmt">// 먼저</span>
+serial.<span class="fn">async</span> { task2() } <span class="cmt">// task1 완료 후</span>
+serial.<span class="fn">async</span> { task3() } <span class="cmt">// task2 완료 후</span>
+
+<span class="cmt">// Concurrent Queue: 동시 실행</span>
+<span class="kw">let</span> concurrent = <span class="type">DispatchQueue</span>(
+    label: <span class="str">"concurrent"</span>,
+    attributes: <span class="type">.concurrent</span>
+)
+concurrent.<span class="fn">async</span> { task1() } <span class="cmt">// 동시 시작</span>
+concurrent.<span class="fn">async</span> { task2() } <span class="cmt">// 동시 시작</span>
+concurrent.<span class="fn">async</span> { task3() } <span class="cmt">// 동시 시작</span>
+
+<span class="cmt">// ❌ 데드락! 메인 스레드에서:</span>
+<span class="type">DispatchQueue</span>.main.<span class="fn">sync</span> {
+    <span class="cmt">// 영원히 도달 불가</span>
+}</pre></div>
+      </div>
       </div>
     </div>
 
@@ -1172,6 +1522,26 @@
 </footer>
 
 <script>
+  // Theme toggle
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', newTheme);
+    const icon = newTheme === 'dark' ? '☀️' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(btn => btn.textContent = icon);
+    try { localStorage.setItem('theme', newTheme); } catch(e) {}
+  }
+
+  (function initTheme() {
+    let saved;
+    try { saved = localStorage.getItem('theme'); } catch(e) {}
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.querySelectorAll('.theme-toggle').forEach(btn => btn.textContent = '☀️');
+    }
+  })();
+
   // Tab switching
   const panels = document.querySelectorAll('.concept-panel');
   const tabs = document.querySelectorAll('.tab-btn');
@@ -1179,6 +1549,8 @@
   function showTab(index) {
     panels.forEach((p, i) => p.classList.toggle('active', i === index));
     tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+    // Lazy init visualization
+    if (window.VizManager) VizManager.activate(index);
   }
 
   // Checklist
@@ -1226,6 +1598,962 @@
   });
 
   loadChecklist();
+
+  // ══════════════════════════════════════════════════
+  // VISUALIZATION ENGINE v2 — time-based, eased
+  // ══════════════════════════════════════════════════
+
+  function getCSS(v) {
+    return getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  }
+  // Cache theme colours per frame (avoid repeated getComputedStyle)
+  let _themeCache = null, _themeTick = -1;
+  function theme(tick) {
+    if (_themeCache && _themeTick === tick) return _themeCache;
+    _themeTick = tick;
+    _themeCache = {
+      bg: getCSS('--bg'), bg2: getCSS('--bg2'), text: getCSS('--text'),
+      text2: getCSS('--text2'), text3: getCSS('--text3'),
+      blue: getCSS('--blue'), swift: getCSS('--swift'), purple: getCSS('--purple'),
+      green: getCSS('--green'), yellow: getCSS('--yellow'), border: getCSS('--border'),
+    };
+    return _themeCache;
+  }
+
+  // ── Math helpers ──
+  const lerp  = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const ease  = t => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;          // easeInOutCubic
+  const easeOut = t => 1 - Math.pow(1 - t, 3);                                 // easeOutCubic
+  const easeIn  = t => t * t * t;
+  const spring  = t => { const w=3.5*Math.PI, d=0.65; return 1-(Math.cos(w*t)*Math.exp(-d*t*6)); }; // under-damped spring
+
+  function hexToRGBA(hex, a) {
+    if (hex.length === 4) hex = '#' + hex[1]+hex[1]+hex[2]+hex[2]+hex[3]+hex[3];
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+  }
+
+  // ── VizController base class (time-based) ──
+  class VizController {
+    constructor(index) {
+      this.index = index;
+      this.playing = false;
+      this.speed = 1;
+      this.t = 0;            // elapsed time in seconds
+      this._lastTS = 0;
+      this.animId = null;
+      this.toggleState = false;
+    }
+    play() {
+      if (this.playing) { this.pause(); return; }
+      this.playing = true;
+      this._lastTS = performance.now();
+      this._updatePlayBtn(true);
+      this._loop(performance.now());
+    }
+    pause() {
+      this.playing = false;
+      this._updatePlayBtn(false);
+      if (this.animId) { cancelAnimationFrame(this.animId); this.animId = null; }
+    }
+    step() { this.t += 0.25 / this.speed; this.render(); }
+    reset() {
+      this.pause();
+      this.t = 0;
+      this.init();
+    }
+    toggle(name) {
+      this.toggleState = !this.toggleState;
+      const btn = document.querySelector(`[data-toggle="${name}"][data-viz="${this.index}"]`);
+      if (btn) btn.classList.toggle('active', this.toggleState);
+      this.reset();
+    }
+    cycleSpeed() {
+      const speeds = [0.5, 1, 2];
+      const idx = (speeds.indexOf(this.speed) + 1) % speeds.length;
+      this.speed = speeds[idx];
+      const el = document.querySelector(`.viz-speed[data-viz="${this.index}"]`);
+      if (el) el.textContent = this.speed + 'x';
+    }
+    _loop(ts) {
+      if (!this.playing) return;
+      const dt = (ts - this._lastTS) / 1000;   // seconds
+      this._lastTS = ts;
+      this.t += dt * this.speed;
+      this.render();
+      this.animId = requestAnimationFrame(ts2 => this._loop(ts2));
+    }
+    _updatePlayBtn(isPlaying) {
+      const btn = document.querySelector(`[data-action="play"][data-viz="${this.index}"]`);
+      if (btn) btn.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+    }
+    _done() { this.pause(); }
+    init() {}
+    render() {}
+    destroy() { this.pause(); }
+  }
+
+  // ════════════════════════════════════════════════
+  // Viz 0 — Data Race (Canvas, time-based)
+  // ════════════════════════════════════════════════
+  class DataRaceViz extends VizController {
+    constructor() { super(0); }
+    init() {
+      this.canvas = document.getElementById('viz-canvas-0');
+      if (!this.canvas) return;
+      const r = this.canvas.parentElement.getBoundingClientRect();
+      this.canvas.width = r.width * devicePixelRatio;
+      this.canvas.height = r.height * devicePixelRatio;
+      this.ctx = this.canvas.getContext('2d');
+      this.ctx.scale(devicePixelRatio, devicePixelRatio);
+      this.w = r.width; this.h = r.height;
+      this._buildSteps();
+      // Each "step" lasts stepDur seconds
+      this.stepDur = 1.0;
+      this.totalDur = this.steps.length * this.stepDur;
+      // Animated positions for blocks A and B
+      this.aPos = { x: 0, y: 0, op: 'idle', alpha: 0 };
+      this.bPos = { x: 0, y: 0, op: 'idle', alpha: 0 };
+      this.memDisplay = 0;
+      this.render();
+    }
+    _buildSteps() {
+      if (this.toggleState) {
+        this.steps = [
+          { a:'read',    b:'wait',    mem:0, label:'A: READ count=0' },
+          { a:'compute', b:'wait',    mem:0, label:'A: count + 1' },
+          { a:'write',   b:'wait',    mem:1, label:'A: WRITE count=1' },
+          { a:'done',    b:'read',    mem:1, label:'B: READ count=1' },
+          { a:'done',    b:'compute', mem:1, label:'B: count + 1' },
+          { a:'done',    b:'write',   mem:2, label:'B: WRITE count=2  ✓' },
+        ];
+      } else {
+        this.steps = [
+          { a:'read',    b:'idle',    mem:0, label:'A: READ count=0' },
+          { a:'compute', b:'read',    mem:0, label:'B: READ count=0 (동시!)' },
+          { a:'idle',    b:'compute', mem:0, label:'A: count+1 / B: count+1' },
+          { a:'write',   b:'idle',    mem:1, label:'A: WRITE count=1' },
+          { a:'done',    b:'write',   mem:1, label:'B: WRITE count=1 (덮어씀!)' },
+          { a:'done',    b:'done',    mem:1, label:'결과: 1 (기대값: 2)  ✗' },
+        ];
+      }
+    }
+    render() {
+      if (!this.ctx) return;
+      const c = theme(0), ctx = this.ctx, w = this.w, h = this.h;
+      const sd = this.stepDur, t = this.t;
+      const totalSteps = this.steps.length;
+      const rawIdx = t / sd;
+      const stepIdx = clamp(Math.floor(rawIdx), 0, totalSteps - 1);
+      const frac = ease(clamp(rawIdx - stepIdx, 0, 1));   // 0-1 eased within step
+      const step = this.steps[stepIdx];
+      const prevStep = stepIdx > 0 ? this.steps[stepIdx - 1] : { a:'idle', b:'idle', mem:0 };
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
+
+      // Layout
+      const laneH = 56, laneY1 = 65, laneY2 = 150, laneX = 70, laneW = w - 130;
+      const blockW = 88, blockH = 38;
+
+      // Lane labels
+      ctx.font = '600 12px "JetBrains Mono"'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = c.text2; ctx.fillText('Thread A', 6, laneY1 + laneH/2);
+      ctx.fillStyle = c.text2; ctx.fillText('Thread B', 6, laneY2 + laneH/2);
+      ctx.textBaseline = 'alphabetic';
+
+      // Lane BG
+      const drawLane = y => {
+        ctx.fillStyle = c.border + '22';
+        ctx.beginPath(); ctx.roundRect(laneX, y, laneW, laneH, 6); ctx.fill();
+        ctx.strokeStyle = c.border + '55'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(laneX, y, laneW, laneH, 6); ctx.stroke();
+      };
+      drawLane(laneY1); drawLane(laneY2);
+
+      // ── Operation block ──
+      const opColors = { read: c.blue, compute: c.purple, write: c.swift, done: c.green, wait: c.text3 };
+      const opLabels = { read:'READ', compute:'+1', write:'WRITE', done:'✓', wait:'⏳' };
+      const targetX = idx => laneX + 16 + idx * ((laneW - blockW - 32) / (totalSteps - 1));
+
+      const drawBlock = (op, cx, cy, alpha) => {
+        if (op === 'idle' || !op) return;
+        const col = opColors[op] || c.text3;
+        const isWait = op === 'wait';
+
+        ctx.save();
+        // Glow
+        if (!isWait && alpha > 0.5) {
+          ctx.shadowColor = hexToRGBA(col, 0.35);
+          ctx.shadowBlur = 16;
+        }
+        ctx.globalAlpha = isWait ? alpha * 0.35 : alpha * 0.9;
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.roundRect(cx - blockW/2, cy - blockH/2, blockW, blockH, 6); ctx.fill();
+        ctx.restore();
+
+        // Label
+        ctx.globalAlpha = alpha;
+        ctx.font = 'bold 12px "JetBrains Mono"'; ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(opLabels[op] || op, cx, cy);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.globalAlpha = 1;
+      };
+
+      // Interpolate block positions
+      const aTargetX = targetX(stepIdx);
+      const aPrevX   = targetX(Math.max(0, stepIdx - 1));
+      const aX = step.a === prevStep.a ? aTargetX : lerp(aPrevX, aTargetX, frac);
+      drawBlock(step.a, aX, laneY1 + laneH/2, step.a === 'idle' ? 1 - frac : (prevStep.a === 'idle' ? frac : 1));
+
+      const bTargetX = targetX(stepIdx);
+      const bPrevX   = targetX(Math.max(0, stepIdx - 1));
+      const bX = step.b === prevStep.b ? bTargetX : lerp(bPrevX, bTargetX, frac);
+      drawBlock(step.b, bX, laneY2 + laneH/2, step.b === 'idle' ? 1 - frac : (prevStep.b === 'idle' ? frac : 1));
+
+      // ── Memory cell ──
+      const memX = w/2, memY = h - 55, memW = 90, memH = 44;
+      const isError = !this.toggleState && stepIdx >= totalSteps - 1;
+      const memColor = isError ? c.swift : c.border;
+
+      // Animate memory value
+      const memTarget = step.mem;
+      const memPrev = prevStep.mem;
+      this.memDisplay = memPrev !== memTarget ? lerp(memPrev, memTarget, easeOut(frac)) : memTarget;
+
+      ctx.save();
+      if (isError) { ctx.shadowColor = hexToRGBA(c.swift, 0.3); ctx.shadowBlur = 12; }
+      ctx.strokeStyle = memColor; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(memX - memW/2, memY - memH/2, memW, memH, 6); ctx.stroke();
+      ctx.restore();
+
+      ctx.font = '600 10px "JetBrains Mono"'; ctx.fillStyle = c.text3; ctx.textAlign = 'center';
+      ctx.fillText('count', memX, memY - memH/2 - 6);
+      const bounce = (memPrev !== memTarget) ? 1 + 0.15 * Math.sin(frac * Math.PI) : 1;
+      ctx.save(); ctx.translate(memX, memY + 2); ctx.scale(bounce, bounce);
+      ctx.font = 'bold 22px "JetBrains Mono"';
+      ctx.fillStyle = isError ? c.swift : c.text;
+      ctx.fillText(Math.round(this.memDisplay).toString(), 0, 0);
+      ctx.restore();
+      ctx.textAlign = 'left';
+
+      // ── Arrows to memory ──
+      const drawArrow = (fromY, op, offsetX) => {
+        if (op !== 'read' && op !== 'write') return;
+        const col = opColors[op];
+        const arrowAlpha = 0.5 + 0.4 * Math.sin(t * 4);
+        ctx.save(); ctx.globalAlpha = arrowAlpha;
+        ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 4]); ctx.lineDashOffset = -t * 30;
+        ctx.beginPath();
+        ctx.moveTo(memX + offsetX, fromY + laneH + 2);
+        ctx.lineTo(memX + offsetX, memY - memH/2 - 4);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Arrowhead
+        const ay = memY - memH/2 - 4;
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.moveTo(memX+offsetX-4, ay-6); ctx.lineTo(memX+offsetX+4, ay-6); ctx.lineTo(memX+offsetX, ay); ctx.fill();
+        ctx.restore();
+      };
+      drawArrow(laneY1, step.a, -8);
+      drawArrow(laneY2, step.b, 8);
+
+      // ── Status label with fade ──
+      ctx.save();
+      ctx.globalAlpha = 0.5 + 0.5 * easeOut(Math.min(frac * 3, 1));
+      ctx.font = '13px "JetBrains Mono"'; ctx.fillStyle = c.text; ctx.textAlign = 'center';
+      ctx.fillText(step.label, w/2, 30);
+      ctx.restore();
+      ctx.textAlign = 'left';
+
+      // Actor badge
+      if (this.toggleState) {
+        ctx.save();
+        ctx.globalAlpha = 0.7 + 0.3 * Math.sin(t * 2);
+        ctx.font = '11px "JetBrains Mono"'; ctx.fillStyle = c.purple;
+        ctx.fillText('🔒 Actor: 직렬 접근 보장', laneX, laneY1 - 12);
+        ctx.restore();
+      }
+
+      // Progress bar
+      const pY = h - 8, pw = laneW * clamp(rawIdx / totalSteps, 0, 1);
+      ctx.fillStyle = c.border + '44';
+      ctx.fillRect(laneX, pY, laneW, 3);
+      ctx.fillStyle = this.toggleState ? c.purple : c.swift;
+      ctx.fillRect(laneX, pY, pw, 3);
+
+      if (rawIdx >= totalSteps) this._done();
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // Viz 1 — Actor serial access (DOM, time-based)
+  // ════════════════════════════════════════════════
+  class ActorViz extends VizController {
+    constructor() { super(1); }
+    init() {
+      const wrap = document.getElementById('viz-dom-1');
+      if (!wrap) return;
+      this.wrap = wrap;
+      this._buildDOM();
+      this.render();
+    }
+    _buildDOM() {
+      const unsafe = this.toggleState;
+      const accent = unsafe ? 'var(--swift)' : 'var(--purple)';
+      this.wrap.innerHTML = `
+        <div class="actor-viz">
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:center">
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--text3)">REQUESTS</div>
+            <div class="request-card r1" id="ac-req1" style="transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s ease">Req #1</div>
+            <div class="request-card r2" id="ac-req2" style="transition:transform .5s cubic-bezier(.34,1.56,.64,1) .08s,opacity .4s ease .08s">Req #2</div>
+            <div class="request-card r3" id="ac-req3" style="transition:transform .5s cubic-bezier(.34,1.56,.64,1) .16s,opacity .4s ease .16s">Req #3</div>
+          </div>
+          <div class="actor-arrow" style="transition:opacity .3s">→</div>
+          <div class="actor-mailbox" style="transition:border-color .4s,box-shadow .4s">
+            <div class="actor-mailbox-label">${unsafe ? 'NO QUEUE' : 'MAILBOX'}</div>
+          </div>
+          <div class="actor-arrow" style="transition:opacity .3s">→</div>
+          <div class="actor-processor" id="ac-proc" style="border-color:${accent};color:${accent};transition:background .4s,box-shadow .4s,transform .3s">
+            ${unsafe ? 'class' : 'actor'}
+          </div>
+          <div class="actor-arrow" style="transition:opacity .3s">→</div>
+          <div class="actor-done" id="ac-done">
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--text3)">DONE</div>
+          </div>
+        </div>
+        <div id="ac-status" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:0.75rem;color:var(--text2);transition:color .3s,opacity .3s"></div>
+      `;
+      this._prevPhase = -1;
+    }
+    render() {
+      if (!this.wrap) return;
+      const dur = this.toggleState ? 3.5 : 6.0;
+      const progress = clamp(this.t / dur, 0, 1);
+      const phase = Math.floor(progress * (this.toggleState ? 5 : 8));
+      if (phase === this._prevPhase) return;
+      this._prevPhase = phase;
+
+      const status = document.getElementById('ac-status');
+      const proc = document.getElementById('ac-proc');
+      const reqs = ['ac-req1','ac-req2','ac-req3'].map(id => document.getElementById(id));
+      if (!status || !proc) return;
+
+      if (this.toggleState) {
+        // Unsafe: all rush in at once
+        if (phase >= 1) {
+          reqs.forEach(r => { if(r){ r.style.transform='translateX(120px)'; }});
+          status.textContent = '⚠ 3개 요청 동시 진입!'; status.style.color = getCSS('--swift');
+        }
+        if (phase >= 2) {
+          proc.style.boxShadow = '0 0 20px rgba(240,81,56,0.4)';
+          proc.style.transform = 'scale(1.06)';
+        }
+        if (phase >= 3) {
+          proc.style.background = 'rgba(240,81,56,0.12)';
+          status.textContent = '💥 Data Race! 결과 불일치';
+          reqs.forEach(r => { if(r) r.style.border = '2px solid ' + getCSS('--swift'); });
+        }
+        if (phase >= 4) {
+          proc.style.transform = 'scale(1)';
+          this._done();
+        }
+      } else {
+        // Actor: serial one-at-a-time
+        const moveTargets = [120, 120, 120];
+        const processTarget = 280;
+
+        if (phase >= 1 && reqs[0]) { reqs[0].style.transform = `translateX(${moveTargets[0]}px)`; }
+        if (phase >= 2) {
+          status.textContent = 'Req #1 처리 중...'; status.style.color = getCSS('--purple');
+          if (reqs[0]) reqs[0].style.transform = `translateX(${processTarget}px)`;
+          proc.style.boxShadow = '0 0 16px rgba(124,58,237,0.3)';
+        }
+        if (phase >= 3) {
+          if (reqs[0]) { reqs[0].style.opacity = '0.3'; reqs[0].style.transform = `translateX(${processTarget + 100}px)`; }
+          if (reqs[1]) reqs[1].style.transform = `translateX(${moveTargets[1]}px)`;
+          proc.style.boxShadow = 'none';
+        }
+        if (phase >= 4) {
+          status.textContent = 'Req #2 처리 중...';
+          if (reqs[1]) reqs[1].style.transform = `translateX(${processTarget}px)`;
+          proc.style.boxShadow = '0 0 16px rgba(124,58,237,0.3)';
+        }
+        if (phase >= 5) {
+          if (reqs[1]) { reqs[1].style.opacity = '0.3'; reqs[1].style.transform = `translateX(${processTarget + 100}px)`; }
+          if (reqs[2]) reqs[2].style.transform = `translateX(${moveTargets[2]}px)`;
+          proc.style.boxShadow = 'none';
+        }
+        if (phase >= 6) {
+          status.textContent = 'Req #3 처리 중...';
+          if (reqs[2]) reqs[2].style.transform = `translateX(${processTarget}px)`;
+          proc.style.boxShadow = '0 0 16px rgba(124,58,237,0.3)';
+        }
+        if (phase >= 7) {
+          if (reqs[2]) { reqs[2].style.opacity = '0.3'; reqs[2].style.transform = `translateX(${processTarget + 100}px)`; }
+          status.textContent = '✓ 모두 안전하게 직렬 처리 완료';
+          status.style.color = getCSS('--green');
+          proc.style.boxShadow = '0 0 16px rgba(5,150,105,0.3)';
+          this._done();
+        }
+      }
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // Viz 2 — async/await Suspend/Resume (SVG, smooth)
+  // ════════════════════════════════════════════════
+  class AsyncAwaitViz extends VizController {
+    constructor() { super(2); }
+    init() {
+      this.svg = document.getElementById('viz-svg-2');
+      if (!this.svg) return;
+      const r = this.svg.parentElement.getBoundingClientRect();
+      this.w = r.width; this.h = r.height;
+      this.svg.setAttribute('viewBox', `0 0 ${this.w} ${this.h}`);
+      this.totalDur = 7;
+      this.render();
+    }
+    render() {
+      if (!this.svg) return;
+      const w = this.w, h = this.h, c = theme(0);
+      const blocking = this.toggleState;
+      const p = clamp(this.t / this.totalDur, 0, 1);   // 0→1 overall progress
+
+      const lanes = 3, laneH = 50, startY = 55, laneGap = 12;
+      const lx = 90, lw = w - 130;
+
+      let html = `<defs>
+        <filter id="glow2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>`;
+      html += `<rect width="${w}" height="${h}" fill="${c.bg}"/>`;
+      html += `<text x="${w/2}" y="25" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="${c.text}" font-weight="600">${blocking ? '❌ Blocking (Thread.sleep)' : '✅ Non-blocking (await)'}</text>`;
+
+      // Lanes
+      for (let i = 0; i < lanes; i++) {
+        const y = startY + i * (laneH + laneGap);
+        html += `<rect x="${lx}" y="${y}" width="${lw}" height="${laneH}" fill="${c.border}" opacity="0.15" rx="4"/>`;
+        html += `<text x="10" y="${y + 30}" font-family="JetBrains Mono" font-size="11" fill="${c.text3}" font-weight="500">Thread ${i+1}</text>`;
+      }
+
+      const segW = lw / 8;
+      const tasks = [
+        { name:'fetchA()', col:c.blue,   lane:0, start:0, awaitAt:1.8, resume:4.0, rLane:blocking?0:1, end:5.2 },
+        { name:'fetchB()', col:c.purple, lane:1, start:0.8, awaitAt:2.5, resume:5.0, rLane:blocking?1:2, end:6.2 },
+        { name:'other()',  col:c.green,  lane:blocking?-1:0, start:2.8, awaitAt:-1, resume:-1, rLane:-1, end:4.5 },
+      ];
+
+      const time = p * this.totalDur;   // virtual seconds
+
+      tasks.forEach(tk => {
+        if (tk.lane < 0 && !blocking) tk.lane = 0;
+        if (tk.lane < 0) return;
+        if (time < tk.start) return;
+
+        const laneY = y => startY + y * (laneH + laneGap);
+
+        // Running bar
+        const runEnd = tk.awaitAt > 0 ? Math.min(time, tk.awaitAt) : Math.min(time, tk.end);
+        const runW = clamp((runEnd - tk.start) / this.totalDur * lw * (this.totalDur / 1), 0, lw);
+        const rx = lx + (tk.start / this.totalDur) * lw * (this.totalDur / 1);
+        const rw = (runEnd - tk.start) * segW;
+        if (rw > 0) {
+          const y = laneY(tk.lane);
+          html += `<rect x="${rx}" y="${y+7}" width="${rw}" height="${laneH-14}" fill="${tk.col}" opacity="0.85" rx="4" filter="url(#glow2)"/>`;
+          html += `<text x="${rx+8}" y="${y+laneH/2+4}" font-family="JetBrains Mono" font-size="10" fill="#fff" font-weight="600">${tk.name}</text>`;
+        }
+
+        // Await marker with floating animation
+        if (tk.awaitAt > 0 && time >= tk.awaitAt) {
+          const ax = rx + (tk.awaitAt - tk.start) * segW;
+          const y = laneY(tk.lane);
+          const float = Math.sin(this.t * 3) * 3;
+          html += `<text x="${ax}" y="${y - 5 + float}" font-family="JetBrains Mono" font-size="9" fill="${c.swift}" font-weight="600" opacity="${0.6 + 0.4*Math.sin(this.t*4)}">await ⏸</text>`;
+
+          // Blocking: show hatched waiting zone
+          if (blocking && time < tk.resume) {
+            const waitW = (Math.min(time, tk.resume) - tk.awaitAt) * segW;
+            html += `<rect x="${ax}" y="${y+7}" width="${waitW}" height="${laneH-14}" fill="${tk.col}" opacity="0.12" rx="4" stroke="${tk.col}" stroke-dasharray="6 4" stroke-opacity="0.4"/>`;
+          }
+        }
+
+        // Resume on (possibly different) thread
+        if (tk.resume > 0 && time >= tk.resume && tk.rLane >= 0) {
+          const ry = laneY(tk.rLane);
+          const rsx = rx + (tk.resume - tk.start) * segW;
+          const resumeW = clamp(time - tk.resume, 0, tk.end - tk.resume) * segW;
+          if (resumeW > 0) {
+            html += `<rect x="${rsx}" y="${ry+7}" width="${resumeW}" height="${laneH-14}" fill="${tk.col}" opacity="0.85" rx="4" filter="url(#glow2)"/>`;
+            html += `<text x="${rsx+6}" y="${ry+laneH/2+4}" font-family="JetBrains Mono" font-size="9" fill="#fff" font-weight="600">resume ▶</text>`;
+          }
+          // Curved arrow showing thread hop
+          if (tk.rLane !== tk.lane && !blocking) {
+            const fromY = laneY(tk.lane) + laneH/2;
+            const toY = ry + laneH/2;
+            const cpx = rsx - 20;
+            html += `<path d="M${rsx-4},${fromY} C${cpx},${fromY} ${cpx},${toY} ${rsx},${toY}" fill="none" stroke="${tk.col}" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>`;
+            html += `<circle cx="${rsx}" cy="${toY}" r="3" fill="${tk.col}" opacity="0.7"/>`;
+          }
+        }
+      });
+
+      // Thread free indicator
+      if (!blocking && time >= 2.8 && time < 4.5) {
+        const y0 = startY + 0 * (laneH + laneGap);
+        const pulse = 0.5 + 0.5 * Math.sin(this.t * 5);
+        html += `<text x="${lx + lw - 65}" y="${y0 + laneH/2 + 4}" font-family="JetBrains Mono" font-size="9" fill="${c.green}" font-weight="600" opacity="${pulse}">✓ 스레드 해제</text>`;
+      }
+
+      // Progress bar
+      html += `<rect x="${lx}" y="${h-8}" width="${lw}" height="3" fill="${c.border}" opacity="0.3" rx="1.5"/>`;
+      html += `<rect x="${lx}" y="${h-8}" width="${lw * p}" height="3" fill="${c.blue}" rx="1.5"/>`;
+
+      this.svg.innerHTML = html;
+      if (p >= 1) this._done();
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // Viz 3 — GCD Barrier / Reader-Writer (Canvas, smooth)
+  // ════════════════════════════════════════════════
+  class BarrierViz extends VizController {
+    constructor() { super(3); }
+    init() {
+      this.canvas = document.getElementById('viz-canvas-3');
+      if (!this.canvas) return;
+      const r = this.canvas.parentElement.getBoundingClientRect();
+      this.canvas.width = r.width * devicePixelRatio;
+      this.canvas.height = r.height * devicePixelRatio;
+      this.ctx = this.canvas.getContext('2d');
+      this.ctx.scale(devicePixelRatio, devicePixelRatio);
+      this.w = r.width; this.h = r.height;
+      this._resetItems();
+      this.render();
+    }
+    _resetItems() {
+      this.queue = [
+        { type:'R', id:1 }, { type:'R', id:2 }, { type:'R', id:3 },
+        { type:'W', id:4 },
+        { type:'R', id:5 }, { type:'R', id:6 },
+      ];
+      this.active = [];
+      this.done = [];
+      this.gateDown = false;
+      this.gateAnim = 0;    // 0=open, 1=closed
+      this.nextId = 7;
+      this.spawnTimer = 0;
+    }
+    addReader() { this.queue.push({ type:'R', id: this.nextId++ }); }
+    addWriter() { this.queue.push({ type:'W', id: this.nextId++ }); }
+    render() {
+      if (!this.ctx) return;
+      const ctx = this.ctx, w = this.w, h = this.h, c = theme(0);
+      const dt = 1/60;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
+
+      const lanes = 3, laneH = 40, startY = 75, laneGap = 6, gateX = w * 0.55;
+
+      // Draw lanes
+      for (let i = 0; i < lanes; i++) {
+        const y = startY + i * (laneH + laneGap);
+        ctx.fillStyle = c.border + '18';
+        ctx.beginPath(); ctx.roundRect(50, y, w - 100, laneH, 4); ctx.fill();
+        // Center dashes
+        ctx.setLineDash([12, 8]); ctx.strokeStyle = c.border + '40'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(50, y + laneH/2); ctx.lineTo(w - 50, y + laneH/2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Gate animation
+      const gateTarget = this.gateDown ? 1 : 0;
+      this.gateAnim += (gateTarget - this.gateAnim) * 0.08;
+      const gateH = this.gateAnim * (lanes * (laneH + laneGap) - laneGap + 20);
+      const gateCol = this.gateAnim > 0.5 ? c.swift : c.green;
+
+      ctx.save();
+      ctx.shadowColor = hexToRGBA(gateCol, 0.3); ctx.shadowBlur = 10;
+      ctx.fillStyle = gateCol;
+      ctx.fillRect(gateX - 2, startY - 15, 4, 15 + gateH);
+      ctx.restore();
+      ctx.font = '600 10px "JetBrains Mono"'; ctx.fillStyle = c.text3; ctx.textAlign = 'center';
+      ctx.fillText(this.gateAnim > 0.5 ? '🚧 BARRIER' : '✅ OPEN', gateX, startY - 20);
+      ctx.textAlign = 'left';
+
+      // Spawn logic (every ~0.8s)
+      if (this.playing) {
+        this.spawnTimer += dt * this.speed;
+        if (this.spawnTimer >= 0.8 && this.queue.length > 0) {
+          this.spawnTimer = 0;
+          const next = this.queue[0];
+          if (next.type === 'W') {
+            if (this.active.length === 0) {
+              this.gateDown = true;
+              const item = this.queue.shift();
+              item.x = 50; item.targetX = gateX + 30; item.lane = 1; item.opacity = 1;
+              this.active.push(item);
+            }
+          } else if (!this.gateDown) {
+            const item = this.queue.shift();
+            item.lane = this.active.filter(a => a.type === 'R').length % lanes;
+            item.x = 50; item.targetX = gateX + 40 + Math.random() * 40; item.opacity = 1;
+            this.active.push(item);
+          }
+        }
+
+        // Move active items smoothly
+        this.active.forEach(item => {
+          item.x += (item.targetX - item.x) * 0.05;
+          if (Math.abs(item.x - item.targetX) < 2) {
+            item.targetX = w + 30;  // exit right
+          }
+        });
+
+        // Remove completed
+        this.active = this.active.filter(item => {
+          if (item.x > w - 30) {
+            this.done.push(item);
+            if (item.type === 'W') this.gateDown = false;
+            return false;
+          }
+          return true;
+        });
+      }
+
+      // Draw queue sidebar
+      ctx.font = '600 9px "JetBrains Mono"'; ctx.textAlign = 'center';
+      this.queue.forEach((item, i) => {
+        const bx = 25, by = startY + i * 22;
+        if (by > h - 40) return;
+        ctx.fillStyle = item.type === 'R' ? c.blue : c.swift;
+        ctx.globalAlpha = 0.6;
+        ctx.beginPath(); ctx.roundRect(bx - 10, by, 22, 16, 3); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#fff'; ctx.fillText(item.type, bx + 1, by + 12);
+      });
+      ctx.textAlign = 'left';
+
+      // Draw active items with glow
+      this.active.forEach(item => {
+        const y = startY + item.lane * (laneH + laneGap) + 4;
+        const col = item.type === 'R' ? c.blue : c.swift;
+        ctx.save();
+        ctx.shadowColor = hexToRGBA(col, 0.35); ctx.shadowBlur = 12;
+        ctx.fillStyle = col; ctx.globalAlpha = 0.9;
+        ctx.beginPath(); ctx.roundRect(item.x, y, 55, laneH - 8, 5); ctx.fill();
+        ctx.restore();
+        ctx.font = 'bold 10px "JetBrains Mono"'; ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center'; ctx.fillText(item.type === 'R' ? 'Reader' : 'Writer', item.x + 27, y + 22);
+        ctx.textAlign = 'left';
+      });
+
+      // Header
+      ctx.font = '600 12px "JetBrains Mono"'; ctx.fillStyle = c.text; ctx.textAlign = 'center';
+      ctx.fillText('Concurrent Queue + Barrier', w/2, 22);
+      ctx.font = '10px "JetBrains Mono"'; ctx.fillStyle = c.text3;
+      ctx.fillText(`Queue: ${this.queue.length}   Active: ${this.active.length}   Done: ${this.done.length}`, w/2, 42);
+      ctx.textAlign = 'left';
+
+      // Legend
+      [{ col:c.blue, label:'Reader (동시)', y:h-26 }, { col:c.swift, label:'Writer (단독)', y:h-44 }].forEach(l => {
+        ctx.fillStyle = l.col; ctx.beginPath(); ctx.roundRect(w-155, l.y, 12, 12, 2); ctx.fill();
+        ctx.font = '10px "JetBrains Mono"'; ctx.fillStyle = c.text3; ctx.fillText(l.label, w-138, l.y+10);
+      });
+
+      if (this.queue.length === 0 && this.active.length === 0 && this.playing) this._done();
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // Viz 4 — Combine Pipeline (SVG Marble, smooth)
+  // ════════════════════════════════════════════════
+  class CombineViz extends VizController {
+    constructor() { super(4); this.marbles = []; this.emitCount = 0; }
+    init() {
+      this.svg = document.getElementById('viz-svg-4');
+      if (!this.svg) return;
+      const r = this.svg.parentElement.getBoundingClientRect();
+      this.w = r.width; this.h = r.height;
+      this.svg.setAttribute('viewBox', `0 0 ${this.w} ${this.h}`);
+      this.marbles = []; this.emitCount = 0;
+      this.render();
+    }
+    emit() {
+      this.emitCount++;
+      const val = Math.floor(Math.random() * 100);
+      this.marbles.push({ val, birthT: this.t, alive: true, filtered: false, filterT: 0 });
+      if (!this.playing) this.play();
+    }
+    render() {
+      if (!this.svg) return;
+      const w = this.w, h = this.h, c = theme(0);
+      const stages = ['Publisher','map(×2)','filter(>50)','debounce','receive(main)','Subscriber'];
+      const stageX = stages.map((_,i) => 40 + i * ((w-80)/(stages.length-1)));
+      const pipeY = h / 2;
+
+      let html = `<defs>
+        <filter id="mglow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="mshadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.2"/></filter>
+      </defs>`;
+      html += `<rect width="${w}" height="${h}" fill="${c.bg}"/>`;
+
+      // Pipeline line with gradient
+      html += `<line x1="${stageX[0]}" y1="${pipeY}" x2="${stageX[5]}" y2="${pipeY}" stroke="${c.border}" stroke-width="2" stroke-linecap="round"/>`;
+
+      // Stage nodes
+      const stageCols = [c.blue, c.purple, c.swift, c.yellow, c.green, c.blue];
+      stages.forEach((name, i) => {
+        const x = stageX[i];
+        // Pulse if marble is near
+        const pulse = this.marbles.some(m => {
+          if (!m.alive) return false;
+          const age = this.t - m.birthT;
+          const mx = age * 1.2;
+          return Math.abs(mx - i) < 0.5;
+        }) ? 1.3 : 1;
+        html += `<circle cx="${x}" cy="${pipeY}" r="${6*pulse}" fill="${stageCols[i]}" opacity="${0.7+0.3*pulse/1.3}">`;
+        if (pulse > 1) html += `<animate attributeName="r" values="${6*pulse};7;${6*pulse}" dur="0.4s" repeatCount="1"/>`;
+        html += `</circle>`;
+        html += `<text x="${x}" y="${pipeY+28}" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="${c.text3}" font-weight="500">${name}</text>`;
+        if (i < stages.length - 1) {
+          const nx = stageX[i+1];
+          html += `<polygon points="${nx-16},${pipeY-4} ${nx-16},${pipeY+4} ${nx-10},${pipeY}" fill="${c.border}" opacity="0.5"/>`;
+        }
+      });
+
+      // Title
+      html += `<text x="${w/2}" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="${c.text}" font-weight="600">Combine Marble Diagram</text>`;
+      html += `<text x="${w/2}" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="${c.text3}">Emitted: ${this.emitCount}</text>`;
+
+      // Marbles
+      this.marbles.forEach(m => {
+        if (!m.alive && this.t - m.filterT > 1.5) return;
+        const age = this.t - m.birthT;
+        const progress = age * 1.2;  // stages per second
+        const stageIdx = Math.floor(progress);
+        const frac = ease(progress - stageIdx);
+
+        if (stageIdx >= stages.length - 1 && m.alive) { m.alive = false; return; }
+
+        let displayVal = m.val;
+        let col = c.blue;
+
+        // map(×2)
+        if (progress >= 1) { displayVal = m.val * 2; col = c.purple; }
+        // filter(>50)
+        if (progress >= 2 && displayVal <= 50 && !m.filtered) {
+          m.filtered = true; m.filterT = this.t;
+        }
+        if (m.filtered) {
+          const fadeAge = this.t - m.filterT;
+          const fadeAlpha = Math.max(0, 1 - fadeAge * 1.5);
+          if (fadeAlpha <= 0) { m.alive = false; return; }
+          const fx = stageX[2]; const fy = pipeY - 25 - fadeAge * 20;
+          html += `<text x="${fx}" y="${fy}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="${c.swift}" opacity="${fadeAlpha}" font-weight="600">✕ ${displayVal}≤50</text>`;
+          // Shrinking marble
+          html += `<circle cx="${fx}" cy="${pipeY - 22}" r="${14 * fadeAlpha}" fill="${c.swift}" opacity="${fadeAlpha * 0.5}"/>`;
+          return;
+        }
+        if (progress >= 3) col = c.yellow;
+        if (progress >= 4) col = c.green;
+
+        // Smooth interpolated position
+        const si = clamp(stageIdx, 0, stageX.length - 2);
+        const mx = lerp(stageX[si], stageX[si+1], frac);
+        const wave = Math.sin(age * 2.5) * 6;
+        const my = pipeY - 24 + wave;
+
+        // Entry scale animation
+        const entryScale = age < 0.3 ? spring(age / 0.3) : 1;
+        const radius = 15 * entryScale;
+
+        html += `<circle cx="${mx}" cy="${my}" r="${radius + 2}" fill="${col}" opacity="0.15" filter="url(#mglow)"/>`;
+        html += `<circle cx="${mx}" cy="${my}" r="${radius}" fill="${col}" opacity="0.9" filter="url(#mshadow)"/>`;
+        html += `<text x="${mx}" y="${my+4}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#fff" font-weight="bold">${displayVal}</text>`;
+      });
+
+      this.marbles = this.marbles.filter(m => m.alive || (this.t - (m.filterT || m.birthT)) < 2);
+
+      if (this.marbles.length === 0 && this.emitCount === 0) {
+        html += `<text x="${w/2}" y="${h-20}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="${c.text3}">"Emit Value" 버튼을 눌러 데이터를 보내세요</text>`;
+      }
+
+      this.svg.innerHTML = html;
+      if (this.marbles.length > 0 && this.marbles.every(m => !m.alive)) this._done();
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // Viz 5 — Serial vs Concurrent Queue (DOM, smooth)
+  // ════════════════════════════════════════════════
+  class QueueViz extends VizController {
+    constructor() { super(5); }
+    init() {
+      const wrap = document.getElementById('viz-dom-5');
+      if (!wrap) return;
+      this.wrap = wrap;
+      this._buildDOM();
+      this.render();
+    }
+    _buildDOM() {
+      const isSync = this.toggleState;
+      this.tasks = [
+        { name:'T1', dur:3, color:getCSS('--blue') },
+        { name:'T2', dur:2, color:getCSS('--purple') },
+        { name:'T3', dur:4, color:getCSS('--green') },
+        { name:'T4', dur:1, color:getCSS('--yellow') },
+      ];
+      const totalSerial = this.tasks.reduce((s,t) => s+t.dur, 0);
+      const totalConc = Math.max(...this.tasks.map(t => t.dur));
+      this.totalSerial = totalSerial;
+      this.totalConc = totalConc;
+      this.animDur = totalSerial * 0.6;  // seconds for full animation
+
+      this.wrap.innerHTML = `
+        <div class="queue-viz">
+          <div class="queue-lane">
+            <div class="queue-lane-header">Serial Queue (1 thread)</div>
+            <div class="queue-lane-body" id="sq-serial">
+              <div class="queue-thread-row"><span class="queue-thread-label">Thread</span><div style="position:relative;flex:1;height:100%" id="sq-serial-track"></div></div>
+            </div>
+            <div class="queue-timer" id="sq-serial-timer">0.0s</div>
+          </div>
+          <div class="queue-lane">
+            <div class="queue-lane-header">Concurrent Queue (N threads)</div>
+            <div class="queue-lane-body" id="sq-concurrent">
+              <div class="queue-thread-row"><span class="queue-thread-label">T-1</span><div style="position:relative;flex:1;height:100%" id="sq-conc-t1"></div></div>
+              <div class="queue-thread-row"><span class="queue-thread-label">T-2</span><div style="position:relative;flex:1;height:100%" id="sq-conc-t2"></div></div>
+              <div class="queue-thread-row"><span class="queue-thread-label">T-3</span><div style="position:relative;flex:1;height:100%" id="sq-conc-t3"></div></div>
+            </div>
+            <div class="queue-timer" id="sq-conc-timer">0.0s</div>
+          </div>
+        </div>
+        <div id="sq-status" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:0.72rem;color:var(--text2)">
+          ${isSync ? '⚠ sync: 호출자가 완료까지 대기 (블로킹)' : 'async: 제출 후 즉시 반환 (논블로킹)'}
+        </div>
+      `;
+      const warn = document.getElementById('deadlock-warn');
+      if (warn) warn.classList.toggle('show', isSync);
+
+      // Create bar elements
+      const serialTrack = document.getElementById('sq-serial-track');
+      const concTracks = ['sq-conc-t1','sq-conc-t2','sq-conc-t3'].map(id => document.getElementById(id));
+      const scale = 90 / this.totalSerial;
+
+      let offset = 0;
+      this.tasks.forEach((task, i) => {
+        // Serial bar
+        const bar = document.createElement('div');
+        bar.className = 'queue-task-bar';
+        bar.style.cssText = `left:${offset*scale}%;width:0;background:${task.color};transition:none;border-radius:3px;`;
+        bar.textContent = task.name;
+        bar.dataset.start = offset; bar.dataset.dur = task.dur; bar.dataset.tw = task.dur * scale;
+        serialTrack.appendChild(bar);
+        offset += task.dur;
+
+        // Concurrent bar
+        const cbar = document.createElement('div');
+        cbar.className = 'queue-task-bar';
+        const cScale = 90 / this.totalConc;
+        cbar.style.cssText = `left:0;width:0;background:${task.color};transition:none;border-radius:3px;`;
+        cbar.textContent = task.name;
+        cbar.dataset.dur = task.dur; cbar.dataset.tw = task.dur * cScale;
+        concTracks[i % 3].appendChild(cbar);
+      });
+      this._serialBars = [...serialTrack.children];
+      this._concBars = concTracks.flatMap(t => t ? [...t.children] : []);
+    }
+    render() {
+      if (!this.wrap || !this.tasks) return;
+      const progress = clamp(this.t / this.animDur, 0, 1);
+      const simTime = progress * this.totalSerial;
+
+      // Serial bars
+      this._serialBars.forEach(bar => {
+        const start = +bar.dataset.start, dur = +bar.dataset.dur, tw = +bar.dataset.tw;
+        const p = easeOut(clamp((simTime - start) / dur, 0, 1));
+        bar.style.width = (p * tw) + '%';
+        bar.style.opacity = p > 0 ? 1 : 0.3;
+        bar.style.boxShadow = (p > 0 && p < 1) ? `0 0 8px ${bar.style.background}55` : 'none';
+      });
+
+      // Concurrent bars
+      this._concBars.forEach(bar => {
+        const dur = +bar.dataset.dur, tw = +bar.dataset.tw;
+        const p = easeOut(clamp(simTime / dur, 0, 1));
+        bar.style.width = (p * tw) + '%';
+        bar.style.opacity = p > 0 ? 1 : 0.3;
+        bar.style.boxShadow = (p > 0 && p < 1) ? `0 0 8px ${bar.style.background}55` : 'none';
+      });
+
+      // Timers
+      const serialTime = Math.min(simTime, this.totalSerial);
+      const concTime = Math.min(simTime, this.totalConc);
+      const st = document.getElementById('sq-serial-timer');
+      const ct = document.getElementById('sq-conc-timer');
+      if (st) {
+        st.textContent = serialTime.toFixed(1) + 's';
+        st.style.color = serialTime >= this.totalSerial ? getCSS('--green') : '';
+      }
+      if (ct) {
+        const done = concTime >= this.totalConc;
+        ct.textContent = concTime.toFixed(1) + 's' + (done && serialTime < this.totalSerial ? '  ✓ Done!' : '');
+        ct.style.color = done ? getCSS('--green') : '';
+        ct.style.fontWeight = done ? '700' : '';
+      }
+
+      if (progress >= 1) this._done();
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // Viz Manager & Event Wiring
+  // ════════════════════════════════════════════════
+  const VizManager = {
+    instances: {},
+    classes: [DataRaceViz, ActorViz, AsyncAwaitViz, BarrierViz, CombineViz, QueueViz],
+    activate(index) {
+      if (!this.instances[index]) {
+        this.instances[index] = new this.classes[index]();
+        this.instances[index].init();
+      }
+    },
+    get(index) { return this.instances[index]; }
+  };
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-viz]');
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.viz);
+    const action = btn.dataset.action;
+    const toggle = btn.dataset.toggle;
+    VizManager.activate(idx);
+    const viz = VizManager.get(idx);
+    if (!viz) return;
+    if (action === 'play') viz.play();
+    else if (action === 'step') viz.step();
+    else if (action === 'reset') viz.reset();
+    else if (action === 'addReader' && viz.addReader) viz.addReader();
+    else if (action === 'addWriter' && viz.addWriter) viz.addWriter();
+    else if (action === 'emit' && viz.emit) viz.emit();
+    else if (toggle) viz.toggle(toggle);
+    if (btn.classList.contains('viz-speed')) viz.cycleSpeed();
+  });
+
+  document.querySelectorAll('.viz-speed').forEach(el => {
+    el.style.cursor = 'pointer'; el.title = 'Click to change speed';
+  });
+
+  new MutationObserver(() => {
+    _themeCache = null;
+    Object.values(VizManager.instances).forEach(v => { if (!v.playing) v.render(); });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  VizManager.activate(0);
 </script>
 </body>
 </html>
